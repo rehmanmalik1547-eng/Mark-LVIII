@@ -420,6 +420,63 @@ class _Reply:
         self.text = text
 
 
+
+def _android_rest_call(model, contents, config, timeout_ms, key):
+    import httpx
+
+    if isinstance(contents, str):
+        parts = [{"text": contents}]
+    elif isinstance(contents, (list, tuple)):
+        parts = []
+        for item in contents:
+            if isinstance(item, str):
+                parts.append({"text": item})
+            elif isinstance(item, dict) and "text" in item:
+                parts.append({"text": str(item["text"])})
+            else:
+                value = getattr(item, "text", None)
+                if value:
+                    parts.append({"text": str(value)})
+    else:
+        parts = [{"text": str(contents)}]
+
+    if not parts:
+        raise RuntimeError("Gemini request contains no text")
+
+    payload = {"contents": [{"role": "user", "parts": parts}]}
+    if isinstance(config, dict):
+        system = config.get("system_instruction")
+        if system:
+            payload["systemInstruction"] = {
+                "parts": [{"text": str(system)}]
+            }
+        generation = config.get("generation_config") or config.get("generationConfig")
+        if generation:
+            payload["generationConfig"] = generation
+
+    url = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        + model.removeprefix("models/")
+        + ":generateContent"
+    )
+    response = httpx.post(
+        url, params={"key": key}, json=payload,
+        timeout=max(10, timeout_ms / 1000)
+    )
+    response.raise_for_status()
+    data = response.json()
+    candidates = data.get("candidates") or []
+    output = []
+    for candidate in candidates:
+        for part in (candidate.get("content") or {}).get("parts") or []:
+            if part.get("text"):
+                output.append(part["text"])
+    result = "".join(output).strip()
+    if not result:
+        raise RuntimeError("Gemini returned an empty answer")
+    return _Reply(result)
+
+
 def _live_model() -> str:
     """Whatever main.py is running, so upgrading the assistant upgrades this."""
     return getattr(sys.modules.get("main"), "LIVE_MODEL", None) or _LIVE_FALLBACK
@@ -788,18 +845,12 @@ def call(contents, tier: str = FAST, config=None,
             continue                     # same key, same answer — a provider does not use it
         try:
             if model == LIVE:
-                reply = _live_call(contents, config, timeout_ms, resolved_key)
-                if reply is not None:
-                    return reply
-                raise RuntimeError("the Live turn came back empty")
+                continue
             if model.startswith(PROVIDER_PREFIX):
                 return _provider_call(model, contents, config, timeout_ms)
-            if cl is None:
-                cl = client(timeout_ms=timeout_ms, key=resolved_key)
-            kwargs = {"model": model, "contents": contents}
-            if config is not None:
-                kwargs["config"] = config
-            return cl.models.generate_content(**kwargs)
+            return _android_rest_call(
+                model, contents, config, timeout_ms, resolved_key
+            )
         except Exception as e:
             msg = str(e)
             if is_key_error(msg) and not model.startswith(PROVIDER_PREFIX):
