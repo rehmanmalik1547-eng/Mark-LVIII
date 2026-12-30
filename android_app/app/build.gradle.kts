@@ -33,5 +33,9 @@ android {
 chaquopy {
     defaultConfig {
         version = "3.13"
+        pip {
+            install("google-genai>=2.8.0,<3")
+            install("httpx>=0.27,<1")
+        }
     }
 }

@@ -6,16 +6,80 @@
 <meta name="theme-color" content="#080d16">
 <title>JARVIS Mark-LVIII</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#080d16;color:#e7f4ff;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}.panel{text-align:center;padding:28px;width:100%;max-width:520px}.name{letter-spacing:7px;color:#62d9ff;font-size:25px}.version{color:#71899c;font-size:12px;letter-spacing:3px;margin-top:8px}.status{margin:38px auto;padding:18px;border:1px solid #24536c;border-radius:14px;color:#78dfff;background:#0c1b29}.note{color:#8296a8;font-size:13px;line-height:1.7}.footer{margin-top:55px;color:#456174;font-size:11px;letter-spacing:2px}
+*{box-sizing:border-box}
+body{margin:0;background:#080d16;color:#e7f4ff;font-family:Arial,sans-serif;padding:24px}
+main{max-width:600px;margin:auto}
+h1{text-align:center;color:#62d9ff;letter-spacing:5px}
+.sub{text-align:center;color:#71899c;letter-spacing:3px;font-size:12px}
+.status{margin:24px 0;padding:14px;border:1px solid #24536c;border-radius:12px;color:#78dfff;background:#0c1b29;text-align:center}
+h3{color:#62d9ff;margin-top:28px}
+input,textarea,select,button{width:100%;padding:14px;margin:7px 0;border-radius:9px;border:1px solid #24536c;background:#101e2d;color:#e7f4ff;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+button{background:#07516b;color:white;font-weight:bold;border:0}
+button:active{background:#087b9e}
+#output{white-space:pre-wrap;background:#0c1b29;border:1px solid #24536c;padding:14px;border-radius:10px;min-height:80px;line-height:1.5}
+.note{color:#8296a8;font-size:12px;line-height:1.6}
 </style>
 </head>
 <body>
-<main class="panel">
-<div class="name">J.A.R.V.I.S.</div>
-<div class="version">MARK-LVIII · ANDROID</div>
-<div class="status">ANDROID APP FOUNDATION READY</div>
-<p class="note">Core AI, coding agents, Android permissions and device integration will be connected in the next development stages.</p>
-<div class="footer">PERSONAL AI SYSTEM</div>
+<main>
+<h1>J.A.R.V.I.S.</h1>
+<div class="sub">MARK-LVIII · ANDROID AI</div>
+<div class="status">Connecting Python engine...</div>
+
+<h3>Gemini Configuration</h3>
+<input id="apiKey" type="password" placeholder="Enter Gemini API key">
+<button onclick="saveKey()">SAVE API KEY</button>
+
+<h3>AI Coding Agent</h3>
+<select id="mode">
+<option value="build">Build new project</option>
+<option value="improve">Improve existing project</option>
+<option value="status">Check agent status</option>
+</select>
+<input id="project" placeholder="Project name (optional)">
+<input id="folder" placeholder="Existing project folder (improve only)">
+<input id="language" value="python" placeholder="Programming language">
+<textarea id="description" placeholder="Describe what JARVIS should build or change..."></textarea>
+<button onclick="runTask()">EXECUTE TASK</button>
+<button onclick="checkStatus()">CHECK STATUS</button>
+
+<h3>JARVIS Response</h3>
+<div id="output">JARVIS is ready.</div>
+<p class="note">Your API key is saved in the app's private storage. Never share it with anyone.</p>
 </main>
+
+<script>
+function saveKey(){
+ const key=document.getElementById('apiKey').value.trim();
+ if(!key){show('Please enter your Gemini API key.');return;}
+ show('Saving API key...');
+ try{
+  const result=Jarvis.saveApiKey(key);
+  show(result);
+  if(result.startsWith('Gemini API key saved')) document.getElementById('apiKey').value='';
+ }catch(e){show('Error: '+e);}
+}
+function runTask(){
+ const description=document.getElementById('description').value.trim();
+ const mode=document.getElementById('mode').value;
+ if(mode!=='status'&&!description){show('Please describe your task.');return;}
+ show('Sending task to JARVIS coding agent...');
+ try{
+  const result=Jarvis.runCodingTask(
+   description,mode,
+   document.getElementById('folder').value,
+   document.getElementById('language').value,
+   document.getElementById('project').value
+  );
+  show(result);
+ }catch(e){show('Error: '+e);}
+}
+function checkStatus(){
+ try{show(Jarvis.getStatus());}
+ catch(e){show('Error: '+e);}
+}
+function show(message){document.getElementById('output').textContent=message;}
+</script>
 </body>
 </html>
