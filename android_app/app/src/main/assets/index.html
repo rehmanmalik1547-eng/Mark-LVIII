@@ -19,6 +19,59 @@ button{background:#07516b;color:white;font-weight:bold;border:0}
 button:active{background:#087b9e}
 #output{white-space:pre-wrap;background:#0c1b29;border:1px solid #24536c;padding:14px;border-radius:10px;min-height:80px;line-height:1.5}
 .note{color:#8296a8;font-size:12px;line-height:1.6}
+/* JARVIS FUTURISTIC AVATAR UI */
+
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at 50% 35%,#102b40 0%,#080d16 65%);padding:14px}
+main{max-width:1100px;margin:auto}
+h1{letter-spacing:8px;text-shadow:0 0 18px #36cfff}
+.sub{letter-spacing:4px}
+.avatar-stage{position:relative;min-height:590px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #174d68;border-radius:24px;background:radial-gradient(ellipse at center,#12364b88,transparent 65%);margin:22px 0}
+.avatar-halo{position:absolute;width:360px;height:360px;border:1px solid #38cfff55;border-radius:50%;box-shadow:0 0 35px #16bce955,inset 0 0 35px #16bce922;animation:halo 8s linear infinite}
+.avatar-halo:before,.avatar-halo:after{content:"";position:absolute;inset:18px;border:1px dashed #39cfff66;border-radius:50%}
+.avatar-halo:after{inset:38px;border-style:solid;opacity:.45}
+.avatar-image{position:relative;z-index:2;height:530px;max-width:88%;object-fit:contain;filter:drop-shadow(0 0 18px #36cfff55);transform-origin:50% 85%;animation:avatarIdle 4s ease-in-out infinite}
+.avatar-status{position:absolute;z-index:3;bottom:18px;left:0;right:0;text-align:center;color:#70e5ff;letter-spacing:4px;font-size:12px;text-shadow:0 0 12px #28cfff}
+.avatar-topline{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;color:#75cde9;font-size:11px;letter-spacing:2px}
+.avatar-bars{display:flex;justify-content:center;align-items:center;gap:4px;height:28px;margin-top:8px}
+.avatar-bars i{display:block;width:3px;height:8px;background:#4bdcff;border-radius:4px;animation:wave .8s ease-in-out infinite alternate}
+.avatar-bars i:nth-child(2n){animation-delay:.2s}.avatar-bars i:nth-child(3n){animation-delay:.4s}
+@keyframes halo{to{transform:rotate(360deg)}}
+@keyframes avatarIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.008)}}
+@keyframes wave{to{height:24px;opacity:.45}}
+body.speaking .avatar-image{animation:avatarSpeak .55s ease-in-out infinite alternate}
+@keyframes avatarSpeak{to{transform:translateY(-3px) scale(1.012)}}
+body.listening .avatar-halo{animation:listenPulse 1.2s ease-in-out infinite alternate;box-shadow:0 0 65px #35eaff,0 0 110px #168cff88}
+body.listening .avatar-image{filter:drop-shadow(0 0 28px #35eaffaa)}
+body.action .avatar-image{animation:avatarAction .8s ease-in-out infinite alternate;filter:drop-shadow(0 0 32px #36eaff)}
+body.action .avatar-halo{box-shadow:0 0 75px #36eaff,0 0 130px #168cffaa;animation-duration:3s}
+@keyframes avatarAction{to{transform:translateY(-9px) scale(1.025)}}
+
+@keyframes listenPulse{from{transform:scale(.94);opacity:.55}to{transform:scale(1.12);opacity:1}}
+
+body.thinking .avatar-halo{animation-duration:2s;box-shadow:0 0 55px #16bce9}
+body.thinking .avatar-image{animation:avatarThink 1.5s ease-in-out infinite alternate}
+body.thinking .avatar-stage:after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#36eaff,transparent);box-shadow:0 0 18px #36eaff;z-index:4;animation:scanLine 2.4s linear infinite;pointer-events:none}
+@keyframes avatarThink{to{transform:translateY(-4px) scale(1.018);filter:drop-shadow(0 0 30px #168cffaa)}}
+@keyframes scanLine{from{top:8%}to{top:92%}}
+
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dashboard-card{border:1px solid #24536c;background:#0b1927dd;border-radius:14px;padding:14px;min-width:0}
+.dashboard-card h3{margin:0 0 8px;font-size:12px;letter-spacing:2px}
+.command-bar{position:sticky;bottom:8px;z-index:10;background:#0b1b29ee;border:1px solid #28708e;border-radius:16px;padding:8px;display:flex;gap:8px;backdrop-filter:blur(12px)}
+.command-bar input{margin:0;min-width:0}
+.command-bar button{width:auto;min-width:54px;margin:0}
+@media(max-width:600px){body{padding:10px}.avatar-stage{min-height:470px}.avatar-image{height:420px}.avatar-halo{width:290px;height:290px}.dashboard-grid{grid-template-columns:1fr}.command-bar{bottom:4px}}
+
+/* JARVIS DASHBOARD POLISH */
+
+h2{color:#64dfff;letter-spacing:2px;font-size:15px}
+section:not(.avatar-stage){border:1px solid #24536c!important;border-radius:14px;padding:16px;margin:14px 0;background:linear-gradient(145deg,#0d2030ee,#091522ee);box-shadow:0 5px 22px #0005}
+button{border:1px solid #2684a8!important;background:linear-gradient(120deg,#123b53,#12617b)!important;color:#dffaff!important;border-radius:9px!important}
+button:active{transform:scale(.97)}
+input,textarea,select{background:#071522!important;border:1px solid #24536c!important;color:#dffaff!important;border-radius:8px!important}
+.status{color:#65dfff}
+
 </style>
 </head>
 <body>
@@ -26,6 +79,27 @@ button:active{background:#087b9e}
 <h1>J.A.R.V.I.S.</h1>
 <div class="sub">MARK-LVIII · ANDROID AI</div>
 <div class="status">Connecting Python engine...</div>
+<section class="avatar-stage" id="avatarStage">
+ <div class="avatar-topline"><span>MARK-LVIII // AI CORE</span><span id="avatarMode">STANDBY</span></div>
+ <div class="avatar-halo"></div>
+ <img class="avatar-image" id="jarvisAvatar" src="avatar/avatar.png" alt="JARVIS avatar" onclick="startVoiceReply()" style="cursor:pointer">
+ <div class="avatar-status"><span id="avatarStatus">SYSTEM ONLINE</span><div class="avatar-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</section>
+<section id="conversationPanel">
+ <h3>JARVIS CONVERSATIONAL AI</h3>
+ <div id="chatHistory" class="status" style="text-align:left;min-height:120px;max-height:320px;overflow-y:auto">JARVIS: Hello! I am ready. How can I help you?</div>
+ <div class="command-bar">
+  <input id="chatInput" placeholder="Talk to JARVIS..." onkeydown="if(event.key==='Enter'){sendChat();}">
+  <button onclick="sendChat()">SEND</button>
+  <button onclick="startConversationVoice()">🎙</button>
+ </div>
+ <button onclick="clearChat()">CLEAR CONVERSATION</button>
+</section>
+<div class="dashboard-grid">
+ <div class="dashboard-card"><h3>AI CORE</h3><div id="coreStatus" class="status">GEMINI ENGINE READY</div></div>
+ <div class="dashboard-card"><h3>COMMAND CENTER</h3><div id="commandStatus" class="status">Awaiting your command</div></div>
+</div>
+
 
 <h3>Gemini Configuration</h3>
 <input id="apiKey" type="password" placeholder="Enter Gemini API key">
@@ -44,12 +118,244 @@ button:active{background:#087b9e}
 <button onclick="runTask()">EXECUTE TASK</button>
 <button onclick="checkStatus()">CHECK STATUS</button>
 
+
+<h3>JARVIS MEMORY</h3>
+<p class="note">Files imported here are stored inside JARVIS private memory.</p>
+<button onclick="chooseFiles()">UPLOAD FILES</button>
+
+<textarea id="memoryQuestion" placeholder="Ask JARVIS about your saved files..."></textarea>
+<button onclick="askMemory()">ASK JARVIS ABOUT MEMORY</button>
+\n<div id="memoryFiles" class="status">No files imported yet.</div>
+
+<h3>NOTIFICATION ASSISTANT</h3>
+<p class="note">JARVIS can announce incoming notifications and supported messages.</p>
+<button onclick="enableNotifications()">ENABLE NOTIFICATION ACCESS</button>
+<button onclick="loadNotificationApps()">REFRESH APP LIST</button>
+<p class="note">Only apps you enable below can be announced by JARVIS. All apps are OFF by default.</p>
+<div id="notificationApps" class="status">Loading installed apps...</div>
+<button onclick="startVoiceReply()">🎙 SPEAK REPLY TO LATEST MESSAGE</button>
+<textarea id="replyMessage" placeholder="Type your reply message..."></textarea>
+<button onclick="replyLatest()">REPLY TO LATEST MESSAGE</button>
+
+
+<h3>JARVIS PHONE CONTROL</h3>
+<p class="note">Enable Android Accessibility permission before using phone controls.</p>
+<button onclick="openAccessibility()">ENABLE ACCESSIBILITY SERVICE</button>
+<select id="appPackage"><option value="">Select an installed app</option></select>
+<button onclick="loadPhoneApps()">REFRESH INSTALLED APPS</button>
+<button onclick="openPhoneApp()">OPEN APP</button>
+<textarea id="phoneTask" placeholder="Describe a task for JARVIS..."></textarea>
+<button onclick="planPhoneTask()">PLAN MULTI-STEP TASK</button>
+<button onclick="executePhonePlan()">EXECUTE APPROVED PLAN</button>
+<button onclick="stopPhonePlan()">STOP PHONE CONTROL</button>
+<div id="taskPlan" class="status">No task plan yet.</div>
+<button onclick="readScreen()">READ SCREEN</button>
+<textarea id="screenQuery" placeholder="Text or button to find"></textarea>
+<button onclick="clickScreen()">TAP MATCHING TEXT</button>
+<textarea id="screenValue" placeholder="Text to type"></textarea>
+<button onclick="typeScreen()">TYPE INTO MATCHING FIELD</button>
+<button onclick="phoneScroll(true)">SCROLL DOWN</button>
+<button onclick="phoneScroll(false)">SCROLL UP</button>
+<button onclick="phoneSwipe('left')">SWIPE LEFT</button>
+<button onclick="phoneSwipe('right')">SWIPE RIGHT</button>
+<button onclick="phoneSwipe('up')">SWIPE UP</button>
+<button onclick="phoneSwipe('down')">SWIPE DOWN</button>
+<button onclick="phoneBack()">BACK</button>
+<button onclick="phoneHome()">HOME</button>
+<div id="screenOutput" class="status">Phone control ready.</div>
+
 <h3>JARVIS Response</h3>
 <div id="output">JARVIS is ready.</div>
 <p class="note">Your API key is saved in the app's private storage. Never share it with anyone.</p>
 </main>
 
 <script>
+
+
+
+function addChatMessage(role,message){
+ const history=document.getElementById('chatHistory');
+ const item=document.createElement('p');
+ item.style.whiteSpace='pre-wrap';
+ item.textContent=role+': '+message;
+ history.appendChild(item);
+ history.scrollTop=history.scrollHeight;
+}
+function sendChat(){
+ const input=document.getElementById('chatInput');
+ const message=input.value.trim();
+ if(!message)return;
+ input.value='';
+ addChatMessage('YOU',message);
+ setAvatarState('thinking','JARVIS IS THINKING');
+ show('JARVIS is preparing a response...');
+ try{
+  const answer=Jarvis.chatWithJARVIS(message);
+  addChatMessage('JARVIS',answer);
+  show(answer);
+  setAvatarState('speaking','JARVIS SPEAKING');
+  Jarvis.speakText(answer);
+  setTimeout(()=>setAvatarState('idle'),6000);
+ }catch(e){
+  addChatMessage('ERROR',String(e));
+  show('Chat error: '+e);
+  setAvatarState('idle');
+ }
+}
+
+function startConversationVoice(){
+ try{
+  setAvatarState('listening','LISTENING TO YOU');
+  show('JARVIS is listening...');
+  Jarvis.startConversationVoice();
+ }catch(e){
+  show('Voice chat error: '+e);
+  setAvatarState('idle');
+ }
+}
+window.jarvisConversationInput=function(message){
+ if(!message || !message.trim()){
+  show('No speech recognized. Please try again.');
+  setAvatarState('idle');
+  return;
+ }
+ document.getElementById('chatInput').value=message;
+ sendChat();
+};
+function clearChat(){
+ try{
+  const result=Jarvis.clearConversation();
+  document.getElementById('chatHistory').textContent='JARVIS: '+result+' How can I help?';
+  document.getElementById('chatInput').value='';
+  setAvatarState('idle','READY');
+  show(result);
+ }catch(e){
+  show('Conversation reset error: '+e);
+ }
+}
+
+function askMemory(){
+ const question=document.getElementById('memoryQuestion').value.trim();
+ if(!question){show('Please enter a memory question.');return;}
+ show('JARVIS is searching your memory...');
+ try{
+  const answer=Jarvis.askMemory(question);
+  show(answer);
+ }catch(e){show('Memory error: '+e);}
+}
+\nfunction chooseFiles(){
+ try{
+  Jarvis.chooseFiles();
+  show('Select files to import into JARVIS Memory...');
+ }catch(e){show('Upload error: '+e);}
+}
+function renderMemoryFiles(files){
+ const area=document.getElementById('memoryFiles');
+ area.innerHTML='';
+ if(!files || files.length===0){
+  area.textContent='No files imported yet.';
+  return;
+ }
+ files.forEach(function(name){
+  const item=document.createElement('div');
+  item.textContent='✓ '+name;
+  item.style.padding='8px';
+  area.appendChild(item);
+ });
+}
+function loadMemoryFiles(){
+ try{
+  renderMemoryFiles(JSON.parse(Jarvis.getMemoryFiles()));
+ }catch(e){
+  document.getElementById('memoryFiles').textContent='Memory loading error: '+e;
+ }
+}
+window.addEventListener('jarvisFilesImported',function(event){
+ renderMemoryFiles(event.detail);
+ show(event.detail.length+' file(s) saved in JARVIS Memory.');
+});
+window.addEventListener('load',function(){loadMemoryFiles();loadNotificationApps();});
+
+
+function loadNotificationApps(){
+ const area=document.getElementById('notificationApps');
+ area.textContent='Loading installed apps...';
+ try{
+  const apps=JSON.parse(Jarvis.getNotificationApps());
+  area.innerHTML='';
+  if(!apps.length){
+   area.textContent='No launchable apps found.';
+   return;
+  }
+  apps.forEach(function(app){
+   const row=document.createElement('label');
+   row.style.display='flex';
+   row.style.alignItems='center';
+   row.style.justifyContent='space-between';
+   row.style.gap='12px';
+   row.style.padding='10px';
+   row.style.borderBottom='1px solid #24536c';
+
+   const name=document.createElement('span');
+   name.textContent=app.name;
+   name.style.flex='1';
+
+   const toggle=document.createElement('input');
+   toggle.type='checkbox';
+   toggle.checked=app.enabled;
+   toggle.style.width='24px';
+   toggle.style.margin='0';
+   toggle.addEventListener('change',function(){
+    try{
+     const result=Jarvis.setNotificationAppAllowed(app.packageName,toggle.checked);
+     show(result);
+    }catch(e){
+     toggle.checked=!toggle.checked;
+     show('Permission error: '+e);
+    }
+   });
+
+   row.appendChild(name);
+   row.appendChild(toggle);
+   area.appendChild(row);
+  });
+ }catch(e){
+  area.textContent='App list error: '+e;
+ }
+}
+
+function enableNotifications(){
+ try{
+  Jarvis.openNotificationSettings();
+  show('Enable notification access for JARVIS in Android Settings.');
+ }catch(e){show('Notification settings error: '+e);}
+}
+function replyLatest(){
+ const message=document.getElementById('replyMessage').value.trim();
+ if(!message){show('Please enter a reply message.');return;}
+ try{
+  show(Jarvis.replyToLatest(message));
+ }catch(e){show('Reply error: '+e);}
+}
+
+
+function startVoiceReply(){
+ try{
+  setAvatarState('listening'); show('JARVIS is listening. Speak your reply...');
+  Jarvis.startVoiceReply();
+ }catch(e){show('Voice error: '+e);}
+}
+window.jarvisVoiceResult=function(result){
+ show(result);
+ if(result && !/cancelled|no reply message recognized/i.test(result)){
+  setAvatarState('speaking','JARVIS SPEAKING');
+  try{Jarvis.speakText(result);}catch(e){show('Speech error: '+e);}
+  setTimeout(()=>setAvatarState('idle'),5000);
+ }else{
+  setAvatarState('idle');
+ }
+};
+
 function saveKey(){
  const key=document.getElementById('apiKey').value.trim();
  if(!key){show('Please enter your Gemini API key.');return;}
@@ -64,7 +370,7 @@ function runTask(){
  const description=document.getElementById('description').value.trim();
  const mode=document.getElementById('mode').value;
  if(mode!=='status'&&!description){show('Please describe your task.');return;}
- show('Sending task to JARVIS coding agent...');
+ setAvatarState('thinking'); show('Sending task to JARVIS coding agent...');
  try{
   const result=Jarvis.runCodingTask(
    description,mode,
@@ -73,13 +379,208 @@ function runTask(){
    document.getElementById('project').value
   );
   show(result);
- }catch(e){show('Error: '+e);}
+  setAvatarState('speaking');
+  try{
+   Jarvis.speakText(result);
+   setTimeout(()=>setAvatarState('idle'),7000);
+  }catch(e){setAvatarState('idle');}
+ }catch(e){show('Error: '+e);setAvatarState('idle');}
 }
 function checkStatus(){
- try{show(Jarvis.getStatus());}
- catch(e){show('Error: '+e);}
+ try{
+  const status=Jarvis.getStatus();
+  show(status);
+  document.getElementById('coreStatus').textContent=status;
+  document.getElementById('commandStatus').textContent='AI STATUS CHECKED';
+  setAvatarState('idle','SYSTEM STATUS UPDATED');
+ }catch(e){
+  show('Error: '+e);
+  document.getElementById('coreStatus').textContent='CONNECTION ERROR';
+  document.getElementById('commandStatus').textContent=String(e);
+  setAvatarState('idle','CONNECTION ERROR');
+ }
+}
+function startStatusMonitor(){
+ checkStatus();
+ setInterval(()=>{
+  try{
+   const status=Jarvis.getStatus();
+   const core=document.getElementById('coreStatus');
+   if(core)core.textContent=status;
+   const phone=document.getElementById('commandStatus');
+   if(phone)phone.textContent=
+    (Jarvis.isAccessibilityEnabled()?'PHONE CONTROL: ON':'PHONE CONTROL: OFF')+' | '+
+    (Jarvis.isNotificationAccessEnabled()?'NOTIFICATIONS: ON':'NOTIFICATIONS: OFF')+' | '+
+    (Jarvis.isMicrophonePermissionGranted()?'MIC: ON':'MIC: OFF');
+  }catch(e){
+   const core=document.getElementById('coreStatus');
+   if(core)core.textContent='CONNECTION ERROR';
+  }
+ },15000);
+}
+function setAvatarState(state,message){
+ const stage=document.getElementById('avatarStage');
+ if(!stage)return;
+ document.body.classList.remove('speaking','thinking','listening','action');
+ if(['speaking','thinking','listening','action'].includes(state))document.body.classList.add(state);
+ const labels={idle:'SYSTEM ONLINE',listening:'LISTENING',thinking:'PROCESSING',speaking:'JARVIS SPEAKING',action:'EXECUTING TASK'};
+ const label=message||labels[state]||'SYSTEM ONLINE';
+ document.getElementById('avatarStatus').textContent=label;
+ document.getElementById('avatarMode').textContent=state.toUpperCase();
+ const core=document.getElementById('coreStatus');
+ const command=document.getElementById('commandStatus');
+ if(core)core.textContent=state==='thinking'?'AI IS THINKING':state==='speaking'?'AI RESPONSE ACTIVE':'GEMINI ENGINE READY';
+ if(command)command.textContent=label;
 }
 function show(message){document.getElementById('output').textContent=message;}
+
+
+let jarvisPhoneTaskStopRequested=false;
+function stopPhonePlan(){
+ jarvisPhoneTaskStopRequested=true;
+ document.getElementById('taskPlan').textContent='Stop requested. Current action may finish first.';
+}
+async function executePhonePlan(){
+ jarvisPhoneTaskStopRequested=false;
+ setAvatarState('action');
+ const out=document.getElementById('taskPlan');
+ let plan;
+ try{plan=JSON.parse(out.textContent);}
+ catch(e){out.textContent='Generate a valid plan first.';setAvatarState('idle');return;}
+ if(!Array.isArray(plan.steps)||!plan.steps.length){
+  out.textContent=plan.error||'No executable steps found.';setAvatarState('idle');return;
+ }
+ const allowed=['read_screen','open_app','click_text','type_text','scroll_down','scroll_up','swipe_left','swipe_right','swipe_up','swipe_down','tap','back','home'];
+ for(let i=0;i<plan.steps.length;i++){
+  if(jarvisPhoneTaskStopRequested){out.textContent='Stopped by user.';setAvatarState('idle');return;}
+  const step=plan.steps[i];
+  const actionLabels={read_screen:'SCANNING SCREEN',open_app:'OPENING APP',click_text:'CLICKING ELEMENT',type_text:'ENTERING TEXT',scroll_down:'SCROLLING DOWN',scroll_up:'SCROLLING UP',swipe_left:'SWIPING LEFT',swipe_right:'SWIPING RIGHT',swipe_up:'SWIPING UP',swipe_down:'SWIPING DOWN',tap:'TAPPING SCREEN',back:'GOING BACK',home:'OPENING HOME'};
+  setAvatarState('action','STEP '+(i+1)+'/'+plan.steps.length+' · '+(actionLabels[step.action]||'EXECUTING TASK'));
+  if(!allowed.includes(step.action)){out.textContent='Blocked unsupported action.';setAvatarState('idle');return;}
+  const details=[step.target||'',step.value||'',step.reason||''].join(' ');
+  const protectedPattern=/password|passcode|pin|otp|one.time.code|verification.code|banking|payment|secure.settings/i;
+  if(protectedPattern.test(details)){
+   out.textContent='Blocked: protected or authentication-related interaction.';
+   setAvatarState('idle');return;
+  }
+  const sensitivePattern=/send|message|sms|call|purchase|buy|order|delete|remove|transfer|payment|share|post|publish/i;
+  const sensitive=!!step.requires_confirmation || sensitivePattern.test(step.action+' '+details);
+  if(sensitive){
+   if(!confirm('Sensitive action. Confirm step '+(i+1)+': '+step.action+'\n'+details+'\nProceed?')){
+    out.textContent='Stopped: confirmation declined.';setAvatarState('idle');return;
+   }
+  }
+  let verified=false, reason='';
+  const retrySafe=['read_screen','open_app'].includes(step.action); for(let attempt=0;attempt<(!sensitive&&retrySafe?2:1);attempt++){
+   if(jarvisPhoneTaskStopRequested){out.textContent='Stopped by user.';setAvatarState('idle');return;}
+   const before=Jarvis.screenSnapshot();
+   try{
+    switch(step.action){
+     case 'read_screen': break;
+     case 'open_app': Jarvis.openApp(step.target); break;
+     case 'click_text': Jarvis.clickScreenText(step.target); break;
+     case 'type_text': Jarvis.typeScreenText(step.target,step.value||''); break;
+     case 'scroll_down': Jarvis.scrollScreen(true); break;
+     case 'scroll_up': Jarvis.scrollScreen(false); break;
+     case 'swipe_left': Jarvis.swipeScreen('left'); break;
+     case 'swipe_right': Jarvis.swipeScreen('right'); break;
+     case 'swipe_up': Jarvis.swipeScreen('up'); break;
+     case 'swipe_down': Jarvis.swipeScreen('down'); break;
+     case 'tap':
+      if(!Number.isFinite(Number(step.target)) || !Number.isFinite(Number(step.value))) throw new Error('Tap requires numeric x/y coordinates.');
+      Jarvis.tapScreen(Number(step.target),Number(step.value));
+      break;
+     case 'back': Jarvis.phoneBack(); break;
+     case 'home': Jarvis.phoneHome(); break;
+    }
+    await new Promise(resolve=>setTimeout(resolve,1000));
+    const after=Jarvis.screenSnapshot();
+    const result=JSON.parse(Jarvis.verifyPhoneStep(JSON.stringify(step),before,after));
+    verified=result.verified===true;
+    reason=result.reason||'';
+    if(verified) break;
+   }catch(e){reason=String(e);}
+   if(!sensitive&&attempt===0){
+    out.textContent='Verification uncertain. Retrying once: '+reason;
+    await new Promise(resolve=>setTimeout(resolve,700));
+   }
+  }
+  if(!verified){
+   out.textContent='Stopped at step '+(i+1)+'. Verification failed or uncertain: '+reason;
+   setAvatarState('idle');return;
+  }
+  out.textContent='Verified step '+(i+1)+'/'+plan.steps.length+': '+reason;
+ }
+ out.textContent='All plan steps verified by Gemini. Please review the final screen.';
+ setAvatarState('idle');
+}
+function planPhoneTask(){
+ const task=document.getElementById('phoneTask').value.trim();
+ if(!task){show('Enter a task first.');return;}
+ const screen=Jarvis.screenSnapshot();
+ const result=Jarvis.planPhoneTask(task,screen);
+ document.getElementById('taskPlan').textContent=result;
+}
+function loadPhoneApps(){
+ try{
+  const apps=JSON.parse(Jarvis.getNotificationApps());
+  const select=document.getElementById('appPackage');
+  select.innerHTML='<option value="">Select an installed app</option>';
+  apps.forEach(app=>{
+   const option=document.createElement('option');
+   option.value=app.packageName;
+   option.textContent=app.name;
+   select.appendChild(option);
+  });
+ }catch(e){show('App list error: '+e);}
+}
+function openPhoneApp(){
+ const app=document.getElementById('appPackage').value.trim();
+ if(app) document.getElementById('screenOutput').textContent=Jarvis.openApp(app);
+}
+function openAccessibility(){Jarvis.openAccessibilitySettings();}
+function readScreen(){
+ try{
+  const result=Jarvis.screenSnapshot();
+  document.getElementById('screenOutput').textContent=result;
+ }catch(e){show('Screen read error: '+e);}
+}
+function clickScreen(){
+ const q=document.getElementById('screenQuery').value.trim();
+ if(q) document.getElementById('screenOutput').textContent=Jarvis.clickScreenText(q);
+}
+function typeScreen(){
+ const q=document.getElementById('screenQuery').value.trim();
+ const v=document.getElementById('screenValue').value;
+ if(q) document.getElementById('screenOutput').textContent=Jarvis.typeScreenText(q,v);
+}
+function phoneSwipe(direction){ document.getElementById('screenOutput').textContent=Jarvis.swipeScreen(direction); }
+function phoneScroll(forward){
+ document.getElementById('screenOutput').textContent=Jarvis.scrollScreen(forward);
+}
+function phoneBack(){
+ document.getElementById('screenOutput').textContent=Jarvis.phoneBack();
+}
+function phoneHome(){
+ document.getElementById('screenOutput').textContent=Jarvis.phoneHome();
+}
 </script>
-</body>
+
+<div class="command-bar" id="floatingCommand">
+ <input id="quickCommand" type="text" placeholder="Ask JARVIS anything..." />
+ <button type="button" onclick="sendQuickCommand()">SEND</button>
+</div>
+\n<script>\n
+function sendQuickCommand(){
+ const input=document.getElementById('quickCommand');
+ const command=input.value.trim();
+ if(!command)return;
+ document.getElementById('description').value=command;
+ input.value='';
+ runTask();
+}
+document.getElementById('quickCommand')?.addEventListener('keydown',function(e){
+ if(e.key==='Enter')sendQuickCommand();
+});
+\n</script>\n<script>window.addEventListener('load',startStatusMonitor);</script>\n</body>
 </html>
