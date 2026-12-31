@@ -180,10 +180,6 @@ class MainActivity : Activity() {
                 )
                 putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
 
-                if (android.os.Build.VERSION.SDK_INT >= 34) {
-                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED, true)
-                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_SWITCH_ALLOWED, true)
-                }
             }
             startActivityForResult(intent, VOICE_REQUEST)
         } catch (e: Exception) {
